@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beautiful Headers & Background</title>
+    
+    <!-- Google Fonts - Multiple font options for headers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;700&family=Poppins:wght@400;600;700&family=Roboto+Slab:wght@400;700&family=Lora:wght@400;700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Gradient Background */
+        .gradient-background {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        /* Solid Color Background */
+        .solid-background {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        /* Dark Background */
+        .dark-background {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        /* Nature Background */
+        .nature-background {
+            background: linear-gradient(135deg, #134e5e 0%, #71b280 100%);
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        /* Sunset Background */
+        .sunset-background {
+            background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%);
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        /* Header Styles */
+        .header-container {
+            text-align: center;
+            color: white;
+            max-width: 800px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        h3 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        h4 {
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        h5 {
+            font-family: 'Raleway', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-top: 20px;
+            opacity: 0.95;
+        }
+
+        /* Subtitle with different font */
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        /* Card Container */
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px;
+            max-width: 700px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        /* Font Showcase Section */
+        .font-showcase {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 20px;
+            max-width: 900px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .font-showcase h1, 
+        .font-showcase h2, 
+        .font-showcase h3, 
+        .font-showcase h4, 
+        .font-showcase h5 {
+            color: #333;
+            text-shadow: none;
+        }
+
+        .font-row {
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .font-row:last-child {
+            border-bottom: none;
+        }
+
+        .font-name {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            margin: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Background Selector */
+        .bg-selector {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .bg-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid white;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .bg-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .bg-purple { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .bg-blue { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
+        .bg-dark { background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%); }
+        .bg-nature { background: linear-gradient(135deg, #134e5e 0%, #71b280 100%); }
+        .bg-sunset { background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%); }
+
+        /* Section spacing */
+        section {
+            padding: 80px 20px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Gradient Background (Default) -->
+    <div class="gradient-background">
+        <!-- Header Section -->
+        <div class="header-container">
+            <h5 class="subtitle">Welcome To</h5>
+            <h1>Beautiful Headers</h1>
+            <h3>With Stunning Backgrounds</h3>
+            <p>Explore different header fonts and background styles to make your website stand out.</p>
+            
+            <div style="margin-top: 30px;">
+                <a href="#fonts" class="btn btn-primary">View Fonts</a>
+                <a href="#backgrounds" class="btn btn-secondary">Try Backgrounds</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Font Showcase Section -->
+    <section id="fonts" style="background: #f8f9fa;">
+        <div class="font-showcase">
+            <h2 style="font-family: 'Poppins', sans-serif; margin-bottom: 30px; text-align: center;">Header Font Collection</h2>
+            
+            <div class="font-row">
+                <div class="font-name">Playfair Display</div>
+                <h1>Elegant & Classic</h1>
+            </div>
+            
+            <div class="font-row">
+                <div class="font-name">Montserrat</div>
+                <h2>Modern & Bold</h2>
+            </div>
+            
+            <div class="font-row">
+                <div class="font-name">Roboto Slab</div>
+                <h3>Clean & Readable</h3>
+            </div>
+            
+            <div class="font-row">
+                <div class="font-name">Lora</div>
+                <h4>Contemporary & Warm</h4>
+            </div>
+            
+            <div class="font-row">
+                <div class="font-name">Raleway</div>
+                <h5>Sleek & Sophisticated</h5>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dark Background Section -->
+    <section id="backgrounds">
+        <div class="dark-background" style="min-height: auto; border-radius: 20px; margin: 20px;">
+            <div class="header-container">
+                <h1>Dark Theme</h1>
+                <p>Elegant dark gradient background for a modern look.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nature Background Section -->
+    <section>
+        <div class="nature-background" style="min-height: auto; border-radius: 20px; margin: 20px;">
+            <div class="header-container">
+                <h1>Nature Vibes</h1>
+                <p>Fresh green gradient inspired by nature.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sunset Background Section -->
+    <section>
+        <div class="sunset-background" style="min-height: auto; border-radius: 20px; margin: 20px;">
+            <div class="header-container">
+                <h1>Sunset Warmth</h1>
+                <p>Vibrant orange-pink gradient for energetic vibes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Background Color Selector (Demo) -->
+    <div class="bg-selector">
+        <div class="bg-btn bg-purple" onclick="changeBackground('gradient')"></div>
+        <div class="bg-btn bg-blue" onclick="changeBackground('solid')"></div>
+        <div class="bg-btn bg-dark" onclick="changeBackground('dark')"></div>
+        <div class="bg-btn bg-nature" onclick="changeBackground('nature')"></div>
+        <div class="bg-btn bg-sunset" onclick="changeBackground('sunset')"></div>
+    </div>
+
+    <script>
+        function changeBackground(type) {
+            const body = document.body;
+            const firstDiv = document.querySelector('.gradient-background');
+            
+            // Remove all background classes
+            body.classList.remove('gradient-background', 'solid-background', 'dark-background', 'nature-background', 'sunset-background');
+            
+            // Add selected background
+            switch(type) {
+                case 'gradient':
+                    firstDiv.className = 'gradient-background';
+                    break;
+                case 'solid':
+                    firstDiv.className = 'solid-background';
+                    break;
+                case 'dark':
+                    firstDiv.className = 'dark-background';
+                    break;
+                case 'nature':
+                    firstDiv.className = 'nature-background';
+                    break;
+                case 'sunset':
+                    firstDiv.className = 'sunset-background';
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>
